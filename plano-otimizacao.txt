@@ -1,0 +1,60 @@
+Plano de Otimização e Melhoria do Projeto Angular - Formulário
+===============================================================
+
+1. **Correção dos Testes E2E Cypress**
+---------------------------------------------------------------
+- Os testes Cypress estão falhando porque não encontram os campos do formulário (ex: `input[formControlName="name"]`).
+- Possíveis causas:
+  - O formulário de cadastro não está mais na rota principal (`/`), pois agora a tela de login ocupa essa rota.
+  - Os seletores dos testes Cypress não batem com o template atualmente exibido.
+
+**Ações sugeridas:**
+- [ ] Criar uma rota exclusiva para o formulário de cadastro (ex: `/cadastro`) e garantir que o template do formulário esteja acessível nessa rota.
+- [ ] Atualizar os testes Cypress para acessar a rota correta antes de buscar os campos do formulário.
+- [ ] Garantir que os seletores Cypress estejam de acordo com o HTML real dos componentes.
+
+2. **Separação de Fluxos: Login e Cadastro**
+---------------------------------------------------------------
+- O fluxo de login e o de cadastro estão misturados na rota principal.
+
+**Ações sugeridas:**
+- [ ] Manter a tela de login na rota `/`.
+- [ ] Mover o formulário de cadastro para `/cadastro` e criar um link de navegação entre as telas.
+- [ ] Adaptar os testes E2E para cada fluxo.
+
+3. **Melhorias de UX/UI**
+---------------------------------------------------------------
+- Adicionar feedback visual para erros de login/cadastro.
+- Garantir responsividade dos formulários.
+- Adicionar loading/spinner durante requisições.
+
+4. **Aprimoramento dos Testes**
+---------------------------------------------------------------
+- [ ] Adicionar testes unitários para o LoginComponent e AuthService.
+- [ ] Garantir cobertura de testes para fluxos de erro e sucesso.
+- [ ] Usar mocks para backend nos testes E2E.
+
+5. **Ajustes de SSR e Ambiente**
+---------------------------------------------------------------
+- [ ] Garantir que todo acesso a `localStorage` só ocorra no browser.
+- [ ] Usar `withFetch()` no `provideHttpClient` (já feito).
+- [ ] Documentar dependências e instruções de build/execução SSR.
+
+6. **Documentação e Organização**
+---------------------------------------------------------------
+- [ ] Adicionar README detalhado com instruções de uso, build, testes e SSR.
+- [ ] Padronizar nomes de arquivos e pastas.
+- [ ] Remover arquivos/componentes não utilizados.
+
+7. **Aprimoramento de Segurança**
+---------------------------------------------------------------
+- [ ] Validar dados do lado do servidor.
+- [ ] Proteger rotas sensíveis com guards.
+- [ ] Nunca expor tokens no frontend.
+
+
+**Resumo:**
+- Corrigir rotas e templates para que os testes Cypress encontrem os elementos esperados.
+- Separar claramente os fluxos de login e cadastro.
+- Aprimorar testes, UX e segurança.
+- Documentar e organizar o projeto para facilitar manutenção e evolução.

@@ -1,0 +1,33 @@
+<form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+	<mat-card>
+		<mat-card-title>Cadastro de Usuário</mat-card-title>
+		<mat-card-content>
+			<div>
+				<label>Nome:</label>
+				<input matInput formControlName="name" placeholder="Nome completo" />
+			</div>
+			<div>
+				<label>Email:</label>
+				<input matInput formControlName="email" placeholder="E-mail" />
+			</div>
+			<div>
+				<label>Telefone:</label>
+				<input matInput formControlName="phone" placeholder="(99) 99999-9999" mask="(00) 00000-0000" />
+			</div>
+			<div>
+				<label>Senha:</label>
+				<input matInput type="password" formControlName="password" placeholder="Senha forte" />
+			</div>
+		</mat-card-content>
+		<mat-card-actions>
+			<button mat-raised-button color="primary" type="submit">Cadastrar</button>
+		</mat-card-actions>
+		<mat-divider></mat-divider>
+		<div *ngIf="submitted && userForm.invalid" style="color: red;">
+			Preencha todos os campos corretamente.
+		</div>
+		<div *ngIf="apiResponse">
+			<pre>{{ apiResponse | json }}</pre>
+		</div>
+	</mat-card>
+</form>
